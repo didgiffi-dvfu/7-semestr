@@ -1,0 +1,22 @@
+# Fdb version 4
+["pdflatex"] 1794744360.56508 "/Users/zasmina/Study/7-semestr/output/latex/lab3.tex" "lab3.pdf" "lab3" 1794744360.75556 2
+  "/Users/zasmina/Study/7-semestr/output/latex/lab3.tex" 1794744358.94397 14791 833b7cbb78aedf47cd32e791a4c921da ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/base/exscale.sty" 1761946296 2581 e3b93c96ce990e6e2ffc819a28b77ea9 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/extsizes/extarticle.cls" 1137110130 20602 3112294ba237d94ce4a1502cfef3594f ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/extsizes/size14.clo" 1137110130 6214 cc6d832fdd2fc5f4a20ee1a002f45d0f ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.sty" 1759176595 3804 debc05110ffb506cef68ea4e72c7bcee ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def" 1761248321 30662 bfd6e864f4ffc5018b0e2b6260c3181c ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.sty" 1769028462 6558 45786cbbf5684a09ee65aa45a7b367e0 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty" 1761248321 10176 c2fc1c663b3f3899ddac6e6ed3fb1d7e ""
+  "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
+  "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1776162512 3636778 6925ab35a6e199589a5d52b3eef864c9 ""
+  "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
+  "lab3.aux" 1794744352.56454 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "lab3.tex" 1794744358.94397 14791 833b7cbb78aedf47cd32e791a4c921da ""
+  (generated)
+  "lab3.aux"
+  "lab3.log"
+  "lab3.pdf"
+  (rewritten before read)
