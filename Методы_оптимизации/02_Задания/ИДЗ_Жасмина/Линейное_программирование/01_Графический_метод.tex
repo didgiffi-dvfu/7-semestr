@@ -1,0 +1,35 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}\setmainfont{Times New Roman}\setmonofont{Courier New}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,graphicx,booktabs,longtable,hyperref}
+\geometry{margin=22mm}\setlength{\emergencystretch}{3em}\sloppy
+\hypersetup{unicode=true,colorlinks=true,urlcolor=blue}
+\begin{document}
+\section*{Задание 1. Графическое решение}
+\[\max F=6x_1+2x_2,\quad x_1\le6,\quad2\le x_1+x_2\le8,\quad x_1+2x_2\ge4,\quad x_1,x_2\ge0.\]
+Порядок графического метода изложен в отдельном теоретическом файле \texttt{02\_Линейное\_программирование.tex}.
+\subsection*{1. Построение допустимой области}
+Граничные прямые: $x_1=6$, $x_1+x_2=2$, $x_1+x_2=8$, $x_1+2x_2=4$, $x_1=0$, $x_2=0$. Выбираем часть первой четверти слева от $x_1=6$, ниже $x_1+x_2=8$ и выше двух нижних прямых.
+Ограничение $x_1+x_2\ge2$ избыточно, поскольку при $x_1\ge0$ и $x_1+2x_2\ge4$
+\[x_1+x_2=\tfrac12(x_1+2x_2)+\tfrac12x_1\ge2.\]
+Пересечение полуплоскостей является замкнутым ограниченным пятиугольником.
+\subsection*{2. Вершины и значения цели}
+\begin{center}\begin{tabular}{clrr}\toprule
+Точка & Пересекающиеся прямые & $(x_1,x_2)$ & $F$\\\midrule
+$A$ & $x_1=0$, $x_1+2x_2=4$ & $(0,2)$ & 4\\
+$B$ & $x_1=0$, $x_1+x_2=8$ & $(0,8)$ & 16\\
+$C$ & $x_1=6$, $x_1+x_2=8$ & $(6,2)$ & 40\\
+$D$ & $x_1=6$, $x_2=0$ & $(6,0)$ & 36\\
+$E$ & $x_2=0$, $x_1+2x_2=4$ & $(4,0)$ & 24\\\bottomrule
+\end{tabular}\end{center}
+Все перечисленные вершины удовлетворяют исходным ограничениям.
+\begin{center}\includegraphics[width=.88\linewidth]{графики/01_Допустимая_область.png}\end{center}
+На рисунке серая область допустима; красная прямая $6x_1+2x_2=40$ касается области в точке $C=(6,2)$. Пунктиром показана избыточная нижняя граница $x_1+x_2=2$.
+\subsection*{3. Ответ и независимая проверка}
+Из ограничений $x_1\le6$, $x_1+x_2\le8$ следует
+\[F=4x_1+2(x_1+x_2)\le4\cdot6+2\cdot8=40.\]
+В точке $(6,2)$ эта оценка достигается; остальные условия также выполнены: $6+2=8\in[2,8]$, $6+2\cdot2=10\ge4$.
+\[\boxed{x_1^*=6,\quad x_2^*=2,\quad F_{\max}=40.}\]
+Равенство в верхней оценке требует одновременно $x_1=6$ и $x_1+x_2=8$, поэтому оптимальная точка единственна.
+
+\end{document}

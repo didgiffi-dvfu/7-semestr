@@ -1,0 +1,45 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,graphicx,longtable,booktabs,hyperref,listings}
+\geometry{margin=22mm}\setlength{\emergencystretch}{3em}\sloppy
+\hypersetup{unicode=true,colorlinks=true,urlcolor=blue}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single}
+\begin{document}
+\section*{Индивидуальная задача: аналитическое решение}
+\[\min f(x,y)=(x-1)^2+2(y-2)^2,\qquad h(x,y)=x+y-1=0.\]
+Задача выбрана самостоятельно по условию индивидуальной работы. Ссылки (Ш.1)--(Ш.7) ведут к отдельному конспекту \path{01_Теория/Метод_штрафных_функций/01_Теория.tex}.
+\subsection*{1. Исключение переменной}
+Подставим $y=1-x$:
+\[\varphi(x)=(x-1)^2+2(x+1)^2=3x^2+2x+3=3(x+1/3)^2+8/3.\]
+Следовательно,
+\[\boxed{x_*=-\tfrac13,\quad y_*=\tfrac43,\quad f_*=\tfrac83.}\]
+Это единственный глобальный минимум. Максимума нет: $\varphi(x)\to+\infty$ при $|x|\to\infty$.
+\subsection*{2. Проверка методом Лагранжа}
+\[L=(x-1)^2+2(y-2)^2+\lambda(x+y-1).\]
+\[2(x-1)+\lambda=0,\quad4(y-2)+\lambda=0,\quad x+y=1.\]
+Отсюда $x=1-\lambda/2$, $y=2-\lambda/4$ и $3-3\lambda/4=1$. Получаем $\lambda_*=8/3$ и указанные $x_*,y_*$. На касательных приращениях $dy=-dx$:
+\[d^2L=2dx^2+4dy^2=6dx^2>0.\]
+\subsection*{3. Точное решение штрафной подзадачи}
+По (Ш.2)--(Ш.3) при $r>0$
+\[F_r=(x-1)^2+2(y-2)^2+\tfrac r2(x+y-1)^2.\]
+Обозначим $s=x+y-1$. Уравнения стационарности:
+\[2(x-1)+rs=0,\qquad4(y-2)+rs=0.\]
+Следовательно, $x=1-rs/2$, $y=2-rs/4$, поэтому $s=2-3rs/4$:
+\begin{align*}
+s_r&=\frac8{4+3r},&\lambda_r&=rs_r=\frac{8r}{4+3r},\\
+x_r&=1-\frac{4r}{4+3r},&y_r&=2-\frac{2r}{4+3r}.
+\end{align*}
+Гессиан $H_r=\begin{pmatrix}2+r&r\\r&4+r\end{pmatrix}$ положительно определён: первый угловой минор $2+r>0$, определитель $8+6r>0$. Найденная точка является единственным глобальным минимумом $F_r$.
+\subsection*{4. Пределы и точные ошибки}
+\[x_r-x_*=\frac{16}{3(4+3r)},\qquad y_r-y_*=\frac8{3(4+3r)}.\]
+\[\|(x_r,y_r)-(x_*,y_*)\|_2=\frac{8\sqrt5}{3(4+3r)}\longrightarrow0,\qquad\lambda_r\to\frac83.\]
+\[f(x_r,y_r)=\frac{24r^2}{(4+3r)^2}\longrightarrow\frac83,\qquad F_r(x_r,y_r)=\frac{8r}{4+3r}.\]
+При конечном $r$ точка недопустима: $s_r>0$, а $f(x_r,y_r)<f_*$. Поэтому меньшее значение исходной цели ещё не доказывает улучшение допустимого решения.
+\subsection*{5. Обусловленность и выбор штрафа}
+Собственные значения $H_r$ равны $r+3\pm\sqrt{r^2+1}$, откуда
+\[\kappa_2(H_r)=\frac{r+3+\sqrt{r^2+1}}{r+3-\sqrt{r^2+1}}\sim\frac{2r}{3}.\]
+Чтобы $|h|\le10^{-6}$, достаточно $r\ge(8\cdot10^6-4)/3$. Последовательность $1,10,\ldots,10^7$ достигает нужной допустимости. Это оценка для данной задачи, а не универсальное правило выбора $r$.
+
+\end{document}

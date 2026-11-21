@@ -1,0 +1,25 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,graphicx,longtable,hyperref,listings}
+\geometry{margin=22mm}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\hypersetup{unicode=true,colorlinks=true,urlcolor=blue}
+\begin{document}
+\section*{Лабораторная № 2. Условие}
+Минимизировать в $\mathbb R^3$ функцию
+\[f(x)=\tfrac12 x^{\mathsf T}Ax+b^{\mathsf T}x,\qquad A=A^{\mathsf T}\succ0.\]
+Матрицу $A\in\mathbb R^{3\times3}$, вектор $b\in\mathbb R^3$ задаём самостоятельно. Номер варианта не предусмотрен.
+\begin{enumerate}
+\item Выбрать три разные хорошо обусловленные матрицы. Каждую задачу решить аналитически, градиентным спуском, методом Хука--Дживса и покоординатным спуском. Сравнить близкий и далёкий старты.
+\item Повторить для трёх разных плохо обусловленных матриц.
+\item Сравнить влияние обусловленности и начального приближения. Построить графики уменьшения целевой функции.
+\item Привести все исходные данные, параметры и результаты в отчёте.
+\end{enumerate}
+По рукописному примечанию на фотографии используем $\kappa_2(A)\in[1,4]$ для первой группы и $\kappa_2(A)\in[10,20]$ для второй. Название «плохо обусловленные» здесь соответствует условию: числа 10--20 означают лишь умеренную обусловленность в общем численном анализе.
+Теория: \path{01_Теория/Для_лабораторных/Лаба_02_теория.tex}. Этот файл содержит только постановку эксперимента.
+
+\end{document}

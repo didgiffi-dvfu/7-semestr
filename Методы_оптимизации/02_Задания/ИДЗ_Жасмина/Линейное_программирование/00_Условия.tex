@@ -1,0 +1,23 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}\setmainfont{Times New Roman}\setmonofont{Courier New}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,graphicx,booktabs,longtable,hyperref}
+\geometry{margin=22mm}\setlength{\emergencystretch}{3em}\sloppy
+\hypersetup{unicode=true,colorlinks=true,urlcolor=blue}
+\begin{document}
+\section*{ЗЛП: уточнённые условия}
+Условия перенесены из сообщения пользователя от 21 ноября 2026 года. Пометка \texttt{arduino} в сообщении является оформлением фрагмента LaTeX, а не указанием языка реализации.
+\subsection*{Задание 1: графический метод}
+\[\begin{aligned}
+F=6x_1+2x_2&\to\max,\\
+x_1&\le6,\\2\le x_1+x_2&\le8,\\x_1+2x_2&\ge4,\\x_1,x_2&\ge0.
+\end{aligned}\]
+\subsection*{Задание 2: симплекс-метод}
+\[F=-x_1+4x_2+2x_4-x_5\to\max,\]
+\[\begin{cases}x_1-5x_2+x_3=5,\\-x_1+4x_2+x_4=4,\\x_1+x_2+x_5=8,\\x_1,x_2,x_3,x_4,x_5\ge0.\end{cases}\]
+\subsection*{Задание 3: транспортная задача}
+\[a=(200,270,130),\quad b=(120,80,240,160),\quad C=\begin{pmatrix}2&4&7&9\\5&1&8&12\\11&6&4&3\end{pmatrix}.\]
+Принимается стандартная постановка: минимизация суммарной стоимости перевозок при полном удовлетворении спроса и вывозе всех запасов. Исходные данные транспортной задачи сами по себе не задают максимум или минимум; здесь явно выбран минимум стоимости.
+Теория хранится отдельно в \path{01_Теория/Для_заданий/02_Линейное_программирование.tex}; каждое решение находится в своём файле этой папки. Данные задания относятся к блоку ЗЛП из ИДЗ и не заменяют условие лабораторной № 2 о квадратичной функции.
+
+\end{document}

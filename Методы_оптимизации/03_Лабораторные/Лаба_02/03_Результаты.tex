@@ -1,0 +1,96 @@
+\section*{Исходные данные и измеренные результаты}
+$b=(-1,2,-3)^{\mathsf T}$; $A_j=Q D_j Q^{\mathsf T}$.
+\[Q=\frac13\begin{pmatrix}1&2&2\\2&1&-2\\-2&2&-1\end{pmatrix},\qquad Q^{\mathsf T}Q=I.\]
+$x^{(0)}_{\rm near}=x_*+0.1(1,-1,1)^{\mathsf T}$, $x^{(0)}_{\rm far}=x_*+10(1,-1,1)^{\mathsf T}$. Старты определены относительно аналитического решения только для контролируемого эксперимента.
+\clearpage\subsection*{Матрица 1}
+$D_{1}=\operatorname{diag}(1,1.5,2)$, $\kappa_2=2$.
+\[A_{1}=\begin{pmatrix}\frac{5}{3} & -\frac{1}{3} & 0\\-\frac{1}{3} & \frac{3}{2} & \frac{1}{3}\\0 & \frac{1}{3} & \frac{4}{3}\end{pmatrix}\]
+\[x_*=\begin{pmatrix}\frac{2}{9}\\-\frac{17}{9}\\\frac{49}{18}\end{pmatrix},\quad f_*=-\frac{73}{12}\]
+{\small\setlength{\tabcolsep}{4pt}\begin{longtable}{llrrrrr}
+Старт & Метод & Итерации & $N_f$ & $N_g$ & $\|x-x_*\|$ & $\|Ax+b\|$\\\hline
+near & GD & 11 & 0 & 11 & $6.83\cdot10^{-7}$ & $8.28\cdot10^{-7}$\\
+near & CD & 6 & 0 & 18 & $6.00\cdot10^{-7}$ & $8.25\cdot10^{-7}$\\
+near & HJ & 31 & 227 & 0 & $1.65\cdot10^{-7}$ & $2.57\cdot10^{-7}$\\
+far & GD & 15 & 0 & 15 & $8.11\cdot10^{-7}$ & $9.84\cdot10^{-7}$\\
+far & CD & 8 & 0 & 24 & $6.00\cdot10^{-7}$ & $8.25\cdot10^{-7}$\\
+far & HJ & 4 & 44 & 0 & $1.02\cdot10^{-15}$ & $1.66\cdot10^{-15}$\\
+\end{longtable}}
+\noindent\includegraphics[width=\linewidth]{графики/matrix_1.png}
+\clearpage\subsection*{Матрица 2}
+$D_{2}=\operatorname{diag}(1,2,3)$, $\kappa_2=3$.
+\[A_{2}=\begin{pmatrix}\frac{7}{3} & -\frac{2}{3} & 0\\-\frac{2}{3} & 2 & \frac{2}{3}\\0 & \frac{2}{3} & \frac{5}{3}\end{pmatrix}\]
+\[x_*=\begin{pmatrix}-\frac{1}{9}\\-\frac{17}{9}\\\frac{23}{9}\end{pmatrix},\quad f_*=-\frac{17}{3}\]
+{\small\setlength{\tabcolsep}{4pt}\begin{longtable}{llrrrrr}
+Старт & Метод & Итерации & $N_f$ & $N_g$ & $\|x-x_*\|$ & $\|Ax+b\|$\\\hline
+near & GD & 18 & 0 & 18 & $4.30\cdot10^{-7}$ & $6.01\cdot10^{-7}$\\
+near & CD & 9 & 0 & 27 & $5.27\cdot10^{-7}$ & $7.74\cdot10^{-7}$\\
+near & HJ & 45 & 409 & 0 & $5.48\cdot10^{-7}$ & $5.87\cdot10^{-7}$\\
+far & GD & 24 & 0 & 24 & $6.56\cdot10^{-7}$ & $9.18\cdot10^{-7}$\\
+far & CD & 12 & 0 & 36 & $6.29\cdot10^{-7}$ & $9.24\cdot10^{-7}$\\
+far & HJ & 4 & 44 & 0 & $7.04\cdot10^{-16}$ & $1.83\cdot10^{-15}$\\
+\end{longtable}}
+\noindent\includegraphics[width=\linewidth]{графики/matrix_2.png}
+\clearpage\subsection*{Матрица 3}
+$D_{3}=\operatorname{diag}(1,2.5,4)$, $\kappa_2=4$.
+\[A_{3}=\begin{pmatrix}3 & -1 & 0\\-1 & \frac{5}{2} & 1\\0 & 1 & 2\end{pmatrix}\]
+\[x_*=\begin{pmatrix}-\frac{3}{10}\\-\frac{19}{10}\\\frac{49}{20}\end{pmatrix},\quad f_*=-\frac{217}{40}\]
+{\small\setlength{\tabcolsep}{4pt}\begin{longtable}{llrrrrr}
+Старт & Метод & Итерации & $N_f$ & $N_g$ & $\|x-x_*\|$ & $\|Ax+b\|$\\\hline
+near & GD & 24 & 0 & 24 & $5.51\cdot10^{-7}$ & $7.70\cdot10^{-7}$\\
+near & CD & 12 & 0 & 36 & $4.52\cdot10^{-7}$ & $6.73\cdot10^{-7}$\\
+near & HJ & 43 & 388 & 0 & $8.95\cdot10^{-7}$ & $9.39\cdot10^{-7}$\\
+far & GD & 33 & 0 & 33 & $5.59\cdot10^{-7}$ & $7.53\cdot10^{-7}$\\
+far & CD & 16 & 0 & 48 & $5.58\cdot10^{-7}$ & $8.31\cdot10^{-7}$\\
+far & HJ & 4 & 44 & 0 & $1.48\cdot10^{-15}$ & $2.23\cdot10^{-15}$\\
+\end{longtable}}
+\noindent\includegraphics[width=\linewidth]{графики/matrix_3.png}
+\clearpage\subsection*{Матрица 4}
+$D_{4}=\operatorname{diag}(1,4,10)$, $\kappa_2=10$.
+\[A_{4}=\begin{pmatrix}\frac{19}{3} & -\frac{10}{3} & -\frac{2}{3}\\-\frac{10}{3} & \frac{16}{3} & \frac{8}{3}\\-\frac{2}{3} & \frac{8}{3} & \frac{10}{3}\end{pmatrix}\]
+\[x_*=\begin{pmatrix}-\frac{3}{5}\\-\frac{19}{10}\\\frac{23}{10}\end{pmatrix},\quad f_*=-\frac{101}{20}\]
+{\small\setlength{\tabcolsep}{4pt}\begin{longtable}{llrrrrr}
+Старт & Метод & Итерации & $N_f$ & $N_g$ & $\|x-x_*\|$ & $\|Ax+b\|$\\\hline
+near & GD & 51 & 0 & 51 & $6.39\cdot10^{-7}$ & $7.51\cdot10^{-7}$\\
+near & CD & 26 & 0 & 78 & $5.02\cdot10^{-7}$ & $7.66\cdot10^{-7}$\\
+near & HJ & 38 & 315 & 0 & $1.97\cdot10^{-7}$ & $7.07\cdot10^{-7}$\\
+far & GD & 71 & 0 & 71 & $5.40\cdot10^{-7}$ & $6.36\cdot10^{-7}$\\
+far & CD & 35 & 0 & 105 & $5.99\cdot10^{-7}$ & $9.13\cdot10^{-7}$\\
+far & HJ & 19 & 185 & 0 & $1.02\cdot10^{-15}$ & $2.51\cdot10^{-15}$\\
+\end{longtable}}
+\noindent\includegraphics[width=\linewidth]{графики/matrix_4.png}
+\clearpage\subsection*{Матрица 5}
+$D_{5}=\operatorname{diag}(1,7,15)$, $\kappa_2=15$.
+\[A_{5}=\begin{pmatrix}\frac{89}{9} & -\frac{44}{9} & -\frac{4}{9}\\-\frac{44}{9} & \frac{71}{9} & \frac{40}{9}\\-\frac{4}{9} & \frac{40}{9} & \frac{47}{9}\end{pmatrix}\]
+\[x_*=\begin{pmatrix}-\frac{241}{315}\\-\frac{614}{315}\\\frac{683}{315}\end{pmatrix},\quad f_*=-\frac{506}{105}\]
+{\small\setlength{\tabcolsep}{4pt}\begin{longtable}{llrrrrr}
+Старт & Метод & Итерации & $N_f$ & $N_g$ & $\|x-x_*\|$ & $\|Ax+b\|$\\\hline
+near & GD & 79 & 0 & 79 & $6.73\cdot10^{-7}$ & $8.10\cdot10^{-7}$\\
+near & CD & 41 & 0 & 123 & $5.02\cdot10^{-7}$ & $7.37\cdot10^{-7}$\\
+near & HJ & 47 & 405 & 0 & $4.93\cdot10^{-7}$ & $5.59\cdot10^{-7}$\\
+far & GD & 109 & 0 & 109 & $6.90\cdot10^{-7}$ & $8.31\cdot10^{-7}$\\
+far & CD & 55 & 0 & 165 & $6.58\cdot10^{-7}$ & $9.65\cdot10^{-7}$\\
+far & HJ & 48 & 421 & 0 & $7.15\cdot10^{-7}$ & $7.15\cdot10^{-7}$\\
+\end{longtable}}
+\noindent\includegraphics[width=\linewidth]{графики/matrix_5.png}
+\clearpage\subsection*{Матрица 6}
+$D_{6}=\operatorname{diag}(1,10,20)$, $\kappa_2=20$.
+\[A_{6}=\begin{pmatrix}\frac{121}{9} & -\frac{58}{9} & -\frac{2}{9}\\-\frac{58}{9} & \frac{94}{9} & \frac{56}{9}\\-\frac{2}{9} & \frac{56}{9} & \frac{64}{9}\end{pmatrix}\]
+\[x_*=\begin{pmatrix}-\frac{5}{6}\\-\frac{59}{30}\\\frac{127}{60}\end{pmatrix},\quad f_*=-\frac{189}{40}\]
+{\small\setlength{\tabcolsep}{4pt}\begin{longtable}{llrrrrr}
+Старт & Метод & Итерации & $N_f$ & $N_g$ & $\|x-x_*\|$ & $\|Ax+b\|$\\\hline
+near & GD & 105 & 0 & 105 & $6.80\cdot10^{-7}$ & $8.20\cdot10^{-7}$\\
+near & CD & 55 & 0 & 165 & $6.25\cdot10^{-7}$ & $9.06\cdot10^{-7}$\\
+near & HJ & 50 & 442 & 0 & $4.93\cdot10^{-7}$ & $6.08\cdot10^{-7}$\\
+far & GD & 145 & 0 & 145 & $6.98\cdot10^{-7}$ & $8.42\cdot10^{-7}$\\
+far & CD & 75 & 0 & 225 & $6.76\cdot10^{-7}$ & $9.80\cdot10^{-7}$\\
+far & HJ & 61 & 570 & 0 & $3.58\cdot10^{-7}$ & $3.58\cdot10^{-7}$\\
+\end{longtable}}
+\noindent\includegraphics[width=\linewidth]{графики/matrix_6.png}
+\clearpage\subsection*{Анализ выполненных запусков}
+GD: диапазон числа итераций в первой группе 11--33, во второй 51--145.\par
+CD: диапазон числа итераций в первой группе 6--16, во второй 26--75.\par
+HJ: диапазон числа итераций в первой группе 4--45, во второй 19--61.\par
+GD: среднее число итераций для близкого старта 48.0, для далёкого 66.2.\par
+CD: среднее число итераций для близкого старта 24.8, для далёкого 33.5.\par
+HJ: среднее число итераций для близкого старта 42.3, для далёкого 23.3.\par
+Все 36 запусков достигли общего критерия. Числа относятся к выбранным матрицам, направлениям старта и настройкам; они не устанавливают универсального ранжирования методов. У Хука--Дживса нет вычислений градиента при поиске, однако внешний контроль невязки использует $A$ и $b$. Значения функции и градиенты, вычисленные исключительно для контроля и построения графиков, в $N_f,N_g$ не входят. Сравнение времени по этим счётчикам без учёта стоимости линейной алгебры некорректно.

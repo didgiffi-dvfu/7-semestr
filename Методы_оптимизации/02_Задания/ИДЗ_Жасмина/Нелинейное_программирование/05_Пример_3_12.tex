@@ -1,0 +1,19 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,graphicx,longtable,hyperref,listings}
+\geometry{margin=22mm}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\hypersetup{unicode=true,colorlinks=true,urlcolor=blue}
+\begin{document}
+\section*{Пример 3.12. Кун--Таккер}
+$f=x_1^2+x_2^2\to\mathrm{extr}$, $g=x_1+x_2-2\le0$. Применяем (З.2) из отдельного теоретического файла.
+Для минимума $L=x_1^2+x_2^2+\lambda(x_1+x_2-2)$:
+\[2x_1+\lambda=0,\quad2x_2+\lambda=0,\quad\lambda\ge0,\quad g\le0,\quad\lambda g=0.\]
+Если $\lambda=0$, то $x=(0,0)$, $g=-2$, условия выполнены. Если $g=0$, то $x_1=x_2=1$, $\lambda=-2$, что нарушает знак множителя. Поэтому единственная точка минимума $(0,0)$, $f_{\min}=0$. Выпуклость делает этот минимум глобальным.
+Максимума нет: $(x_1,x_2)=(-t,0)$ допустимо при $t\ge0$, а $f=t^2\to+\infty$. Локальных максимумов также нет: в любой допустимой точке вдоль ненулевого направления $d=(1,-1)$ допустимы оба знака малых шагов, а $f(x+td)+f(x-td)-2f(x)=2t^2\|d\|^2>0$, что исключает локальный максимум.
+
+\end{document}

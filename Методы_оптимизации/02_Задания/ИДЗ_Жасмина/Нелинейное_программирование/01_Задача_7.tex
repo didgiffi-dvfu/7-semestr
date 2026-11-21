@@ -1,0 +1,22 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,graphicx,longtable,hyperref,listings}
+\geometry{margin=22mm}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\hypersetup{unicode=true,colorlinks=true,urlcolor=blue}
+\begin{document}
+\section*{Задача 7. Локальные экстремумы}
+\[f(x,y,z)=x^2+y^2+z^3+6xz+6yz.\]
+Применяем условия из файла \path{01_Теория/Для_заданий/01_Условия_экстремума.tex}.
+\[f_x=2x+6z=0,\quad f_y=2y+6z=0,\quad f_z=3z^2+6x+6y=0.\]
+Подстановка $x=y=-3z$ даёт $3z(z-12)=0$. Стационарные точки: $P_0=(0,0,0)$ и $P_1=(-36,-36,12)$.
+\[H=\begin{pmatrix}2&0&6\\0&2&6\\6&6&6z\end{pmatrix},\quad \Delta_1=2,\quad\Delta_2=4,\quad\Delta_3=24z-144.\]
+В $P_1$ все угловые миноры положительны: строгий локальный минимум, $f(P_1)=-864$.
+В $P_0$ форма неопределённа: по $z=0,y=0$ имеем $f(t,0,0)=t^2>0$, а по $x=y=-3z$ имеем $f(-3t,-3t,t)=t^3-18t^2<0$ при малых ненулевых $t$. Следовательно, $P_0$ --- седловая точка.
+Локального максимума нет. Глобальных экстремумов нет, поскольку $f(0,0,z)=z^3$ не ограничена ни сверху, ни снизу.
+
+\end{document}

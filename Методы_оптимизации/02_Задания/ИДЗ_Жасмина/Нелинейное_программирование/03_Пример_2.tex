@@ -1,0 +1,20 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,graphicx,longtable,hyperref,listings}
+\geometry{margin=22mm}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\hypersetup{unicode=true,colorlinks=true,urlcolor=blue}
+\begin{document}
+\section*{Пример 2. Условие $xyz=1$}
+Исследуем $f=x+y+z$ на всей вещественной поверхности $xyz=1$, а не только при положительных координатах.
+$L=x+y+z+\lambda(xyz-1)$. Уравнения $1+\lambda yz=1+\lambda xz=1+\lambda xy=0$ при ненулевых $x,y,z$ дают $x=y=z$, откуда $(1,1,1)$ и $\lambda=-1$.
+Касательные приращения удовлетворяют $dx+dy+dz=0$. В этой точке
+\[d^2L=-2(dx\,dy+dx\,dz+dy\,dz)=dx^2+dy^2+dz^2>0.\]
+По (З.1) из отдельного теоретического файла $(1,1,1)$ --- строгий локальный минимум, $f=3$. На положительной компоненте он глобален по неравенству среднего арифметического и геометрического.
+На всей поверхности глобального минимума нет: для $x=y=-t$, $z=t^{-2}$, $t\to+\infty$ имеем $f=-2t+t^{-2}\to-\infty$. Глобального максимума нет: $x=y=t$, $z=t^{-2}$ даёт $f\to+\infty$. Других локальных экстремумов нет, поскольку градиент связи нигде на поверхности не обращается в нуль и других стационарных точек нет.
+
+\end{document}
