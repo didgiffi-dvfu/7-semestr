@@ -22,6 +22,9 @@ int main(int argc, char* argv[])
 
     std::cout << "Waiting for temperature...\n" << std::flush;
 
+    // Незавершённое сообщение сохраняется между чтениями из порта.
+    std::string pending;
+
     while (true)
     {
         std::string chunk;
@@ -37,6 +40,22 @@ int main(int argc, char* argv[])
             continue;
         }
 
-        std::cout << chunk << std::flush;
+        pending += chunk;
+
+        std::size_t newline_pos;
+
+        while ((newline_pos = pending.find('\n')) != std::string::npos)
+        {
+            std::string line = pending.substr(0, newline_pos);
+            pending.erase(0, newline_pos + 1);
+
+            // Поддерживаем окончания строк как \n, так и \r\n.
+            if (!line.empty() && line.back() == '\r')
+            {
+                line.pop_back();
+            }
+
+            std::cout << "Complete message: " << line << std::endl;
+        }
     }
 }
