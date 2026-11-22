@@ -131,3 +131,68 @@ bool SerialPort::open(const std::string& name,
     }
     return true;
 }
+
+bool SerialPort::read(std::string& chunk)
+{
+    chunk.clear();
+
+    if (!is_open())
+    {
+        return false;
+    }
+
+    char buffer[256];
+    ssize_t bytes_read;
+
+    do
+    {
+        bytes_read = ::read(handle_, buffer, sizeof(buffer));
+    }
+    while (bytes_read == -1 && errno == EINTR);
+
+    if (bytes_read == -1)
+    {
+        return false;
+    }
+
+    chunk.assign(buffer, static_cast<std::size_t>(bytes_read));
+    return true;
+}
+
+bool SerialPort::write(const std::string& data)
+{
+    if (!is_open())
+    {
+        return false;
+    }
+
+    std::size_t total_written = 0;
+
+    while (total_written < data.size())
+    {
+        ssize_t written = ::write(
+            handle_,
+            data.data() + total_written,
+            data.size() - total_written
+        );
+
+        if (written == -1)
+        {
+            if (errno == EINTR)
+            {
+                continue;
+            }
+
+            return false;
+        }
+
+        if (written == 0)
+        {
+            return false;
+        }
+
+        total_written += static_cast<std::size_t>(written);
+    }
+
+    return true;
+}
