@@ -46,6 +46,12 @@ int main(int argc, char* argv[])
         return 1;
     }
 
+    if (!prune_hourly_log(hourly_log, chrono::system_clock::now()))
+    {
+        cerr << "Cannot clean hourly.log\n";
+        return 1;
+    }
+
     auto next_cleanup = chrono::steady_clock::now() + chrono::minutes(1);
 
     TemperatureAverage hourly_average;
@@ -88,6 +94,11 @@ int main(int argc, char* argv[])
             if (!prune_measurements_log(measurements_log, received_at))
             {
                 cerr << "Cannot clean measurements.log\n";
+                return 1;
+            }
+            if (!prune_hourly_log(hourly_log, received_at))
+            {
+                cerr << "Cannot clean hourly.log\n";
                 return 1;
             }
             next_cleanup = chrono::steady_clock::now() + chrono::minutes(1);

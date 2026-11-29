@@ -2,6 +2,7 @@
 #include "file_operations.h"
 #include "os_time.h"
 
+#include <algorithm>
 #include <ctime>
 #include <filesystem>
 #include <iomanip>
@@ -68,14 +69,13 @@ bool write_hourly_average(
     return static_cast<bool>(cout);
 }
 
-bool prune_measurements_log(
+// Общая очистка: оставляем строки с датой не раньше cutoff.
+static bool prune_log(
     ofstream& log,
-    chrono::system_clock::time_point now)
+    const string& path,
+    time_t cutoff)
 {
-    const string path = "measurements.log";
     const string temporary_path = path + ".tmp";
-    const time_t cutoff = chrono::system_clock::to_time_t(
-        now - chrono::hours(24));
 
     log.close();
     if (!log)
@@ -101,7 +101,7 @@ bool prune_measurements_log(
 
         if (date.fail() || line.size() < 26 || line.substr(19, 7) != " UTC | ")
         {
-            cerr << "Invalid timestamp in measurements.log\n";
+            cerr << "Invalid timestamp in " << path << '\n';
             return false;
         }
 
@@ -151,6 +151,48 @@ bool prune_measurements_log(
 
     log.open(path, ios::app);
     return static_cast<bool>(log);
+}
+
+bool prune_measurements_log(
+    ofstream& log,
+    chrono::system_clock::time_point now)
+{
+    time_t cutoff = chrono::system_clock::to_time_t(now - chrono::hours(24));
+    return prune_log(log, "measurements.log", cutoff);
+}
+
+bool prune_hourly_log(
+    ofstream& log,
+    chrono::system_clock::time_point now)
+{
+    time_t timestamp = chrono::system_clock::to_time_t(now);
+    tm date{};
+    if (!timestamp_to_utc(timestamp, date))
+    {
+        return false;
+    }
+
+    int current_day = date.tm_mday;
+    date.tm_mday = 1;
+    time_t first_day;
+    if (!utc_to_timestamp(date, first_day))
+    {
+        return false;
+    }
+
+    tm previous_month{};
+    if (!timestamp_to_utc(first_day - 24 * 60 * 60, previous_month))
+    {
+        return false;
+    }
+    previous_month.tm_mday = min(current_day, previous_month.tm_mday);
+
+    time_t cutoff;
+    if (!utc_to_timestamp(previous_month, cutoff))
+    {
+        return false;
+    }
+    return prune_log(log, "hourly.log", cutoff);
 }
 
 bool write_measurement(ofstream& log, const Measurement& measurement)
