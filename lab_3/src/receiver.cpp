@@ -1,9 +1,12 @@
 #include "serial_port.h"
 #include "temperature.h"
 #include "measurement_log.h"
+#include "os_time.h"
 
 #include <chrono>
+#include <ctime>   // time_t и tm — время в секундах и дата, разобранная по полям.
 #include <fstream>
+#include <iomanip> // put_time — вывод даты в выбранном формате.
 #include <iostream>
 #include <string>
 
@@ -54,8 +57,13 @@ int main(int argc, char* argv[])
 
     auto next_cleanup = chrono::steady_clock::now() + chrono::minutes(1);
 
+    auto started_at = chrono::system_clock::now();
     TemperatureAverage hourly_average;
-    auto current_hour = start_of_hour(chrono::system_clock::now());
+    auto current_hour = start_of_hour(started_at);
+
+    // Отдельный счётчик: смена часа не сбрасывает среднее за сутки.
+    TemperatureAverage daily_average;
+    auto current_day = start_of_day(started_at);
 
     cout << "Waiting for temperature...\n" << flush;
 
@@ -87,6 +95,32 @@ int main(int argc, char* argv[])
 
             hourly_average.reset();
             current_hour = new_hour;
+        }
+
+        auto new_day = start_of_day(received_at);
+        if (new_day > current_day)
+        {
+            if (daily_average.count > 0)
+            {
+                time_t timestamp = chrono::system_clock::to_time_t(current_day);
+                tm utc{};
+                if (!timestamp_to_utc(timestamp, utc))
+                {
+                    cerr << "Cannot format day\n";
+                    return 1;
+                }
+
+                cout << "Daily average | " << put_time(&utc, "%Y-%m-%d")
+                     << " UTC | " << daily_average.value() << " C" << endl;
+                if (!cout)
+                {
+                    cerr << "Cannot output daily average\n";
+                    return 1;
+                }
+            }
+
+            daily_average.reset();
+            current_day = new_day;
         }
 
         if (chrono::steady_clock::now() >= next_cleanup)
@@ -138,6 +172,7 @@ int main(int argc, char* argv[])
                 return 1;
             }
             hourly_average.add(measurement.temperature);
+            daily_average.add(measurement.temperature);
         }
     }
 }
