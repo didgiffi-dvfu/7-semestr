@@ -14,4 +14,11 @@ bool prune_measurements_log(
 
 bool write_measurement(std::ofstream& log, const Measurement& measurement);
 
+bool open_hourly_log(std::ofstream& log);
+
+bool write_hourly_average(
+    std::ofstream& log,
+    std::chrono::system_clock::time_point hour,
+    double average);
+
 #endif

@@ -1,12 +1,9 @@
 #include "serial_port.h"
 #include "temperature.h"
 #include "measurement_log.h"
-#include "os_time.h"
 
 #include <chrono>
-#include <ctime>
 #include <fstream>
-#include <iomanip>
 #include <iostream>
 #include <string>
 
@@ -33,6 +30,13 @@ int main(int argc, char* argv[])
     if (!open_measurements_log(measurements_log))
     {
         cerr << "Cannot open measurements.log\n";
+        return 1;
+    }
+
+    ofstream hourly_log;
+    if (!open_hourly_log(hourly_log))
+    {
+        cerr << "Cannot open hourly.log\n";
         return 1;
     }
 
@@ -67,20 +71,8 @@ int main(int argc, char* argv[])
         {
             if (hourly_average.count > 0)
             {
-                time_t timestamp =
-                    chrono::system_clock::to_time_t(current_hour);
-                tm utc{};
-                if (!timestamp_to_utc(timestamp, utc))
-                {
-                    cerr << "Cannot format hour\n";
-                    return 1;
-                }
-
-                cout << "Hourly average | "
-                     << put_time(&utc, "%Y-%m-%d %H:%M:%S")
-                     << " UTC | " << hourly_average.value() << " C"
-                     << endl;
-                if (!cout)
+                if (!write_hourly_average(
+                        hourly_log, current_hour, hourly_average.value()))
                 {
                     cerr << "Cannot output hourly average\n";
                     return 1;

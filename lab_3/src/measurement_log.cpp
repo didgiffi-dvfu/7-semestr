@@ -26,6 +26,48 @@ bool open_measurements_log(ofstream& log)
     return true;
 }
 
+bool open_hourly_log(ofstream& log)
+{
+    log.open("hourly.log", ios::app);
+    if (!log)
+    {
+        return false;
+    }
+
+    log.imbue(locale::classic());
+    log << setprecision(numeric_limits<double>::max_digits10);
+    return true;
+}
+
+bool write_hourly_average(
+    ofstream& log,
+    chrono::system_clock::time_point hour,
+    double average)
+{
+    time_t timestamp = chrono::system_clock::to_time_t(hour);
+    tm utc{};
+    if (!timestamp_to_utc(timestamp, utc))
+    {
+        cerr << "Cannot format hour\n";
+        return false;
+    }
+
+    log << put_time(&utc, "%Y-%m-%d %H:%M:%S")
+        << " UTC | " << average << " C\n";
+    log.flush();
+    if (!log)
+    {
+        cerr << "Cannot write to hourly.log\n";
+        return false;
+    }
+
+    cout << "Hourly average | "
+         << put_time(&utc, "%Y-%m-%d %H:%M:%S")
+         << " UTC | " << average << " C" << endl;
+
+    return static_cast<bool>(cout);
+}
+
 bool prune_measurements_log(
     ofstream& log,
     chrono::system_clock::time_point now)
