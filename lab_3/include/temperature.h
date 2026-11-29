@@ -5,12 +5,24 @@
 #include <chrono>
 #include <cstddef>
 #include <stdexcept>
+#include <string>
 
 struct Measurement
 {
     std::chrono::system_clock::time_point timestamp;
     double temperature;
 };
+
+// Проверить строку и получить из неё температуру.
+bool parse_temperature(const std::string& line, double& temperature);
+
+// 2026-11-29 14:37:12 -> 2026-11-29 14:00:00.
+inline std::chrono::system_clock::time_point start_of_hour(
+   
+    std::chrono::system_clock::time_point timestamp)
+{
+    return std::chrono::floor<std::chrono::hours>(timestamp);
+}
 
 // Собирает измерения одного периода (например, часа или суток).
 // За границами периода следит receiver, а здесь только арифметика.

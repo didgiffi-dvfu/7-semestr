@@ -42,7 +42,10 @@ if(UNIX)
     add_library(serial_port STATIC src/unix/serial_port_unix.cpp)
     target_include_directories(serial_port PUBLIC include)
 
-    add_executable(receiver src/receiver.cpp)
+    add_executable(receiver
+        src/receiver.cpp
+        src/temperature.cpp
+        src/measurement_log.cpp)
     target_link_libraries(receiver PRIVATE serial_port os_time file_operations)
 
     add_executable(simulator src/simulator.cpp)

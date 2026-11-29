@@ -1,0 +1,136 @@
+#include "measurement_log.h"
+#include "file_operations.h"
+#include "os_time.h"
+
+#include <ctime>
+#include <filesystem>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <locale>
+#include <sstream>
+#include <string>
+
+using namespace std;
+
+bool open_measurements_log(ofstream& log)
+{
+    log.open("measurements.log", ios::app);
+    if (!log)
+    {
+        return false;
+    }
+
+    log.imbue(locale::classic());
+    log << setprecision(numeric_limits<double>::max_digits10);
+    return true;
+}
+
+bool prune_measurements_log(
+    ofstream& log,
+    chrono::system_clock::time_point now)
+{
+    const string path = "measurements.log";
+    const string temporary_path = path + ".tmp";
+    const time_t cutoff = chrono::system_clock::to_time_t(
+        now - chrono::hours(24));
+
+    log.close();
+    if (!log)
+    {
+        return false;
+    }
+
+    ifstream input(path);
+    ofstream output(temporary_path, ios::trunc);
+    if (!input || !output)
+    {
+        return false;
+    }
+
+    bool removed = false;
+    string line;
+    while (getline(input, line))
+    {
+        tm utc{};
+        istringstream date(line.substr(0, 19));
+        date.imbue(locale::classic());
+        date >> get_time(&utc, "%Y-%m-%d %H:%M:%S");
+
+        if (date.fail() || line.size() < 26 || line.substr(19, 7) != " UTC | ")
+        {
+            cerr << "Invalid timestamp in measurements.log\n";
+            return false;
+        }
+
+        time_t timestamp;
+        if (!utc_to_timestamp(utc, timestamp))
+        {
+            return false;
+        }
+
+        if (timestamp >= cutoff)
+        {
+            output << line << '\n';
+        }
+        else
+        {
+            removed = true;
+        }
+    }
+
+    if (!input.eof() || input.bad())
+    {
+        return false;
+    }
+    input.close();
+    output.close();
+    if (!output)
+    {
+        return false;
+    }
+
+    if (removed)
+    {
+        if (!replace_file(temporary_path, path))
+        {
+            return false;
+        }
+    }
+    else
+    {
+        error_code error;
+        filesystem::remove(temporary_path, error);
+        if (error)
+        {
+            return false;
+        }
+    }
+
+    log.open(path, ios::app);
+    return static_cast<bool>(log);
+}
+
+bool write_measurement(ofstream& log, const Measurement& measurement)
+{
+    time_t timestamp = chrono::system_clock::to_time_t(measurement.timestamp);
+    tm utc{};
+    if (!timestamp_to_utc(timestamp, utc))
+    {
+        cerr << "Cannot format measurement time\n";
+        return false;
+    }
+
+    log << put_time(&utc, "%Y-%m-%d %H:%M:%S")
+        << " UTC | " << measurement.temperature << " C\n";
+    log.flush();
+    if (!log)
+    {
+        cerr << "Cannot write to measurements.log\n";
+        return false;
+    }
+
+    cout << put_time(&utc, "%Y-%m-%d %H:%M:%S")
+         << " UTC | " << measurement.temperature << " C" << endl;
+    return true;
+}
