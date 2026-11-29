@@ -34,8 +34,8 @@ endif()
 target_include_directories(os_time PUBLIC include)
 target_include_directories(file_operations PUBLIC include)
 
-# В Windows пока собираем только модуль открытия и закрытия порта.
-# Приёмник и симулятор подключим после настройки порта, чтения и записи.
+# В Windows пока собираем библиотеку порта: открытие, настройка и чтение.
+# Приёмник и симулятор подключим после добавления записи.
 if(WIN32)
     add_library(serial_port STATIC src/windows/serial_port_win.cpp)
     target_include_directories(serial_port PUBLIC include)

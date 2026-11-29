@@ -104,5 +104,40 @@ bool SerialPort::open(const string& name, const SerialSettings& settings)
         return false;
     }
 
+    // COMMTIMEOUTS — ограничения времени ожидания операций с портом.
+    COMMTIMEOUTS timeouts{};
+    timeouts.ReadIntervalTimeout = 0;
+    timeouts.ReadTotalTimeoutMultiplier = 0;
+    timeouts.ReadTotalTimeoutConstant = 1000;
+    timeouts.WriteTotalTimeoutMultiplier = 0;
+    timeouts.WriteTotalTimeoutConstant = 1000;
+
+    if (!SetCommTimeouts(handle_, &timeouts))
+    {
+        close();
+        return false;
+    }
+
+    return true;
+}
+
+bool SerialPort::read(string& chunk)
+{
+    chunk.clear();
+
+    if (!is_open())
+    {
+        return false;
+    }
+
+    char buffer[256];
+    DWORD bytes_read = 0;
+
+    if (!ReadFile(handle_, buffer, sizeof(buffer), &bytes_read, nullptr))
+    {
+        return false;
+    }
+
+    chunk.assign(buffer, bytes_read);
     return true;
 }
