@@ -59,6 +59,12 @@ int main(int argc, char* argv[])
         return 1;
     }
 
+    if (!prune_daily_log(daily_log, chrono::system_clock::now()))
+    {
+        cerr << "Cannot clean daily.log\n";
+        return 1;
+    }
+
     auto next_cleanup = chrono::steady_clock::now() + chrono::minutes(1);
 
     auto started_at = chrono::system_clock::now();
@@ -113,6 +119,11 @@ int main(int argc, char* argv[])
                     return 1;
                 }
             }
+            if (!prune_daily_log(daily_log, received_at))
+            {
+                cerr << "Cannot clean daily.log\n";
+                return 1;
+            }
 
             daily_average.reset();
             current_day = new_day;
@@ -128,6 +139,11 @@ int main(int argc, char* argv[])
             if (!prune_hourly_log(hourly_log, received_at))
             {
                 cerr << "Cannot clean hourly.log\n";
+                return 1;
+            }
+            if (!prune_daily_log(daily_log, received_at))
+            {
+                cerr << "Cannot clean daily.log\n";
                 return 1;
             }
             next_cleanup = chrono::steady_clock::now() + chrono::minutes(1);

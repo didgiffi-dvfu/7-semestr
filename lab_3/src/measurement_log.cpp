@@ -111,7 +111,8 @@ bool write_daily_average(
 static bool prune_log(
     ofstream& log,
     const string& path,
-    time_t cutoff)
+    time_t cutoff,
+    time_t before = numeric_limits<time_t>::max())
 {
     const string temporary_path = path + ".tmp";
 
@@ -149,7 +150,7 @@ static bool prune_log(
             return false;
         }
 
-        if (timestamp >= cutoff)
+        if (timestamp >= cutoff && timestamp < before)
         {
             output << line << '\n';
         }
@@ -231,6 +232,39 @@ bool prune_hourly_log(
         return false;
     }
     return prune_log(log, "hourly.log", cutoff);
+}
+
+bool prune_daily_log(
+    ofstream& log,
+    chrono::system_clock::time_point now)
+{
+    time_t timestamp = chrono::system_clock::to_time_t(now);
+    tm date{};
+    if (!timestamp_to_utc(timestamp, date))
+    {
+        return false;
+    }
+
+    date.tm_mon = 0;
+    date.tm_mday = 1;
+    date.tm_hour = 0;
+    date.tm_min = 0;
+    date.tm_sec = 0;
+
+    time_t year_start;
+    if (!utc_to_timestamp(date, year_start))
+    {
+        return false;
+    }
+
+    ++date.tm_year;
+    time_t next_year_start;
+    if (!utc_to_timestamp(date, next_year_start))
+    {
+        return false;
+    }
+
+    return prune_log(log, "daily.log", year_start, next_year_start);
 }
 
 bool write_measurement(ofstream& log, const Measurement& measurement)
