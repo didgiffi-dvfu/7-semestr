@@ -1,14 +1,18 @@
 #include "serial_port.h"
 #include "temperature.h"
+#include "os_time.h"
+#include "file_operations.h"
 
 #include <chrono>
 #include <cmath>
 #include <ctime>
+#include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <limits>
 #include <locale>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 
@@ -36,6 +40,94 @@ static bool parse_temperature(const std::string& line, double& temperature)
     {
         return false;
     }
+}
+
+// Закрываем поток перед заменой файла и снова открываем его для дозаписи.
+static bool prune_measurements_log(
+    std::ofstream& log,
+    std::chrono::system_clock::time_point now)
+{
+    const std::string path = "measurements.log";
+    const std::string temporary_path = path + ".tmp";
+    const std::time_t cutoff = std::chrono::system_clock::to_time_t(
+        now - std::chrono::hours(24));
+
+    log.close();
+    if (!log)
+    {
+        return false;
+    }
+
+    std::ifstream input(path);
+    std::ofstream output(temporary_path, std::ios::trunc);
+    if (!input || !output)
+    {
+        return false;
+    }
+
+    bool removed = false;
+    std::string line;
+    while (std::getline(input, line))
+    {
+        std::tm utc{};
+        std::istringstream date(line.substr(0, 19));
+        date.imbue(std::locale::classic());
+        date >> std::get_time(&utc, "%Y-%m-%d %H:%M:%S");
+
+        // При повреждении строки сохраняем исходный файл и сообщаем об ошибке.
+        if (date.fail() || line.size() < 26 || line.substr(19, 7) != " UTC | ")
+        {
+            std::cerr << "Invalid timestamp in measurements.log\n";
+            return false;
+        }
+
+        // В логе UTC: mktime здесь не подходит, он использует местный пояс.
+        std::time_t timestamp;
+        if (!utc_to_timestamp(utc, timestamp))
+        {
+            return false;
+        }
+
+        if (timestamp >= cutoff)
+        {
+            output << line << '\n';
+        }
+        else
+        {
+            removed = true;
+        }
+    }
+
+    if (!input.eof() || input.bad())
+    {
+        return false;
+    }
+    input.close();
+    output.close();
+    if (!output)
+    {
+        return false;
+    }
+
+    if (removed)
+    {
+        if (!replace_file(temporary_path, path))
+        {
+            return false;
+        }
+    }
+    else
+    {
+        std::error_code error;
+        std::filesystem::remove(temporary_path, error);
+        if (error)
+        {
+            return false;
+        }
+    }
+
+    log.open(path, std::ios::app);
+    return static_cast<bool>(log);
 }
 
 int main(int argc, char* argv[])
@@ -68,6 +160,14 @@ int main(int argc, char* argv[])
     measurements_log.imbue(std::locale::classic());
     measurements_log << std::setprecision(std::numeric_limits<double>::max_digits10);
 
+    if (!prune_measurements_log(measurements_log, std::chrono::system_clock::now()))
+    {
+        std::cerr << "Cannot clean measurements.log\n";
+        return 1;
+    }
+
+    auto next_cleanup = std::chrono::steady_clock::now() + std::chrono::minutes(1);
+
     std::cout << "Waiting for temperature...\n" << std::flush;
 
     // Незавершённое сообщение сохраняется между чтениями из порта.
@@ -75,6 +175,17 @@ int main(int argc, char* argv[])
 
     while (true)
     {
+        // Проверяем до чтения: очистка работает и при отсутствии новых данных.
+        if (std::chrono::steady_clock::now() >= next_cleanup)
+        {
+            if (!prune_measurements_log(measurements_log, std::chrono::system_clock::now()))
+            {
+                std::cerr << "Cannot clean measurements.log\n";
+                return 1;
+            }
+            next_cleanup = std::chrono::steady_clock::now() + std::chrono::minutes(1);
+        }
+
         std::string chunk;
 
         if (!port.read(chunk))
@@ -121,15 +232,14 @@ int main(int argc, char* argv[])
             // для вывода и лога. UTC исключает неоднозначность часового пояса.
             std::time_t timestamp =
                 std::chrono::system_clock::to_time_t(measurement.timestamp);
-            const std::tm* utc_time = std::gmtime(&timestamp);
-
-            if (utc_time == nullptr)
+            std::tm utc_time{};
+            if (!timestamp_to_utc(timestamp, utc_time))
             {
                 std::cerr << "Cannot format measurement time\n";
                 continue;
             }
 
-            measurements_log << std::put_time(utc_time, "%Y-%m-%d %H:%M:%S")
+            measurements_log << std::put_time(&utc_time, "%Y-%m-%d %H:%M:%S")
                              << " UTC | " << measurement.temperature << " C\n";
             measurements_log.flush();
 
@@ -139,7 +249,7 @@ int main(int argc, char* argv[])
                 return 1;
             }
 
-            std::cout << std::put_time(utc_time, "%Y-%m-%d %H:%M:%S")
+            std::cout << std::put_time(&utc_time, "%Y-%m-%d %H:%M:%S")
                       << " UTC | " << measurement.temperature << " C"
                       << std::endl;
         }

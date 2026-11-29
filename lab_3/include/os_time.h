@@ -3,6 +3,7 @@
 
 #include <string>
 #include <cstdio>
+#include <ctime>
 
 struct TimePoint
 {
@@ -18,6 +19,10 @@ struct TimePoint
 TimePoint date_time_now();
 
 unsigned long current_pid();
+
+// Общий интерфейс преобразований UTC, реализация зависит от ОС.
+bool utc_to_timestamp(std::tm utc, std::time_t& timestamp);
+bool timestamp_to_utc(std::time_t timestamp, std::tm& utc);
 
 inline std::string date_time_formatter(const TimePoint &t)
 {

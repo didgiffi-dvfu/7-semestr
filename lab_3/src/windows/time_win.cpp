@@ -24,3 +24,14 @@ unsigned long current_pid()
 {
     return (unsigned long)GetCurrentProcessId();
 };
+
+bool utc_to_timestamp(std::tm utc, std::time_t& timestamp)
+{
+    timestamp = ::_mkgmtime(&utc);
+    return timestamp != static_cast<std::time_t>(-1);
+}
+
+bool timestamp_to_utc(std::time_t timestamp, std::tm& utc)
+{
+    return ::gmtime_s(&utc, &timestamp) == 0;
+}

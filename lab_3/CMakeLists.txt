@@ -22,11 +22,29 @@ if(WIN32)
     add_library(os_time STATIC
         src/windows/time_win.cpp
         src/windows/logger_win.cpp)
+    add_library(file_operations STATIC src/windows/file_operations_win.cpp)
 else()
     add_library(os_time STATIC
         src/unix/time_unix.cpp
         src/unix/logger_unix.cpp)
+    add_library(file_operations STATIC src/unix/file_operations_unix.cpp)
 endif()
 
 # Заголовки библиотеки лежат в include/.
 target_include_directories(os_time PUBLIC include)
+target_include_directories(file_operations PUBLIC include)
+
+# Реализация SerialPort для Windows будет добавлена отдельным шагом.
+# Сейчас программы с последовательным портом собираем на macOS/Linux.
+if(UNIX)
+    find_package(Threads REQUIRED)
+
+    add_library(serial_port STATIC src/unix/serial_port_unix.cpp)
+    target_include_directories(serial_port PUBLIC include)
+
+    add_executable(receiver src/receiver.cpp)
+    target_link_libraries(receiver PRIVATE serial_port os_time file_operations)
+
+    add_executable(simulator src/simulator.cpp)
+    target_link_libraries(simulator PRIVATE serial_port Threads::Threads)
+endif()

@@ -29,3 +29,14 @@ TimePoint date_time_now() {
 unsigned long current_pid(){
     return (unsigned long)getpid();
 };
+
+bool utc_to_timestamp(std::tm utc, std::time_t& timestamp)
+{
+    timestamp = ::timegm(&utc);
+    return timestamp != static_cast<std::time_t>(-1);
+}
+
+bool timestamp_to_utc(std::time_t timestamp, std::tm& utc)
+{
+    return ::gmtime_r(&timestamp, &utc) != nullptr;
+}
