@@ -25,11 +25,30 @@ void SerialPort::close()
     handle_ = INVALID_HANDLE_VALUE;
 }
 
-bool SerialPort::open(const string& name, const SerialSettings& /*settings*/)
+bool SerialPort::open(const string& name, const SerialSettings& settings)
 {
     if (is_open() || name.empty())
     {
         return false;
+    }
+
+    if (settings.data_bits != 8 || settings.stop_bits != 1 ||
+        settings.parity_enabled || settings.flow_control_enabled)
+    {
+        return false;
+    }
+
+    switch (settings.baud_rate)
+    {
+        case 4800:
+        case 9600:
+        case 19200:
+        case 38400:
+        case 57600:
+        case 115200:
+            break;
+        default:
+            return false;
     }
 
     string port_name = name;
@@ -47,5 +66,43 @@ bool SerialPort::open(const string& name, const SerialSettings& /*settings*/)
         0,
         nullptr);
 
-    return is_open();
+    if (!is_open())
+    {
+        return false;
+    }
+
+    DCB options{};
+    options.DCBlength = sizeof(DCB);
+    if (!GetCommState(handle_, &options))
+    {
+        close();
+        return false;
+    }
+
+    options.BaudRate = static_cast<DWORD>(settings.baud_rate);
+    options.ByteSize = 8;
+    options.Parity = NOPARITY;
+    options.StopBits = ONESTOPBIT;
+    options.fBinary = TRUE;
+    options.fParity = FALSE;
+
+    options.fOutxCtsFlow = FALSE;
+    options.fOutxDsrFlow = FALSE;
+    options.fDtrControl = DTR_CONTROL_DISABLE;
+    options.fRtsControl = RTS_CONTROL_DISABLE;
+    options.fDsrSensitivity = FALSE;
+    options.fOutX = FALSE;
+    options.fInX = FALSE;
+
+    options.fErrorChar = FALSE;
+    options.fNull = FALSE;
+    options.fAbortOnError = FALSE;
+
+    if (!SetCommState(handle_, &options))
+    {
+        close();
+        return false;
+    }
+
+    return true;
 }
