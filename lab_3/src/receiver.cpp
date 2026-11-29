@@ -1,12 +1,9 @@
 #include "serial_port.h"
 #include "temperature.h"
 #include "measurement_log.h"
-#include "os_time.h"
 
 #include <chrono>
-#include <ctime>   // time_t и tm — время в секундах и дата, разобранная по полям.
 #include <fstream>
-#include <iomanip> // put_time — вывод даты в выбранном формате.
 #include <iostream>
 #include <string>
 
@@ -40,6 +37,13 @@ int main(int argc, char* argv[])
     if (!open_hourly_log(hourly_log))
     {
         cerr << "Cannot open hourly.log\n";
+        return 1;
+    }
+
+    ofstream daily_log;
+    if (!open_daily_log(daily_log))
+    {
+        cerr << "Cannot open daily.log\n";
         return 1;
     }
 
@@ -102,19 +106,10 @@ int main(int argc, char* argv[])
         {
             if (daily_average.count > 0)
             {
-                time_t timestamp = chrono::system_clock::to_time_t(current_day);
-                tm utc{};
-                if (!timestamp_to_utc(timestamp, utc))
+                if (!write_daily_average(
+                        daily_log, current_day, daily_average.value()))
                 {
-                    cerr << "Cannot format day\n";
-                    return 1;
-                }
-
-                cout << "Daily average | " << put_time(&utc, "%Y-%m-%d")
-                     << " UTC | " << daily_average.value() << " C" << endl;
-                if (!cout)
-                {
-                    cerr << "Cannot output daily average\n";
+                    cerr << "Cannot save daily average\n";
                     return 1;
                 }
             }

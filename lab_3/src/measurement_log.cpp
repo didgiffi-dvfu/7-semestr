@@ -69,7 +69,45 @@ bool write_hourly_average(
     return static_cast<bool>(cout);
 }
 
-// Общая очистка: оставляем строки с датой не раньше cutoff.
+bool open_daily_log(ofstream& log)
+{    log.open("daily.log", ios::app);
+    if (!log)
+    {
+        return false;
+    }
+
+    log.imbue(locale::classic());
+    log << setprecision(numeric_limits<double>::max_digits10);
+    return true;
+}
+
+bool write_daily_average(
+    ofstream& log,
+    chrono::system_clock::time_point day,
+    double average)
+{
+    time_t timestamp = chrono::system_clock::to_time_t(day);
+    tm utc{};
+    if (!timestamp_to_utc(timestamp, utc))
+    {
+        cerr << "Cannot format day\n";
+        return false;
+    }
+
+    log << put_time(&utc, "%Y-%m-%d %H:%M:%S")
+        << " UTC | " << average << " C\n";
+    log.flush();
+    if (!log)
+    {
+        cerr << "Cannot write to daily.log\n";
+        return false;
+    }
+
+    cout << "Daily average | " << put_time(&utc, "%Y-%m-%d")
+         << " UTC | " << average << " C" << endl;
+    return static_cast<bool>(cout);
+}
+
 static bool prune_log(
     ofstream& log,
     const string& path,

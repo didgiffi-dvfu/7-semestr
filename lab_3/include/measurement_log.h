@@ -25,4 +25,12 @@ bool write_hourly_average(
     std::chrono::system_clock::time_point hour,
     double average);
 
+bool open_daily_log(std::ofstream& log);
+
+// day — начало завершившихся суток, average — их средняя температура.
+bool write_daily_average(
+    std::ofstream& log,
+    std::chrono::system_clock::time_point day,
+    double average);
+
 #endif
