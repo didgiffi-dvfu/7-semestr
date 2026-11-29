@@ -34,26 +34,22 @@ endif()
 target_include_directories(os_time PUBLIC include)
 target_include_directories(file_operations PUBLIC include)
 
-# В Windows пока собираем библиотеку порта: открытие, настройка и чтение.
-# Приёмник и симулятор подключим после добавления записи.
+# Выбираем реализацию порта для текущей ОС.
 if(WIN32)
     add_library(serial_port STATIC src/windows/serial_port_win.cpp)
-    target_include_directories(serial_port PUBLIC include)
-endif()
-
-# Сейчас программы с последовательным портом собираем на macOS/Linux.
-if(UNIX)
-    find_package(Threads REQUIRED)
-
+else()
     add_library(serial_port STATIC src/unix/serial_port_unix.cpp)
-    target_include_directories(serial_port PUBLIC include)
-
-    add_executable(receiver
-        src/receiver.cpp
-        src/temperature.cpp
-        src/measurement_log.cpp)
-    target_link_libraries(receiver PRIVATE serial_port os_time file_operations)
-
-    add_executable(simulator src/simulator.cpp)
-    target_link_libraries(simulator PRIVATE serial_port Threads::Threads)
 endif()
+target_include_directories(serial_port PUBLIC include)
+
+# Приёмник и симулятор используют одинаковый интерфейс SerialPort на обеих ОС.
+find_package(Threads REQUIRED)
+
+add_executable(receiver
+    src/receiver.cpp
+    src/temperature.cpp
+    src/measurement_log.cpp)
+target_link_libraries(receiver PRIVATE serial_port os_time file_operations)
+
+add_executable(simulator src/simulator.cpp)
+target_link_libraries(simulator PRIVATE serial_port Threads::Threads)

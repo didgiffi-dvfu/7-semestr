@@ -141,3 +141,38 @@ bool SerialPort::read(string& chunk)
     chunk.assign(buffer, bytes_read);
     return true;
 }
+
+bool SerialPort::write(const string& data)
+{
+    if (!is_open())
+    {
+        return false;
+    }
+
+    size_t total_written = 0;
+    while (total_written < data.size())
+    {
+        size_t remaining = data.size() - total_written;
+        DWORD bytes_to_write = 256;
+        if (remaining < bytes_to_write)
+        {
+            bytes_to_write = static_cast<DWORD>(remaining);
+        }
+
+        DWORD bytes_written = 0;
+        if (!WriteFile(handle_, data.data() + total_written,
+                       bytes_to_write, &bytes_written, nullptr))
+        {
+            return false;
+        }
+
+        if (bytes_written == 0)
+        {
+            return false;
+        }
+
+        total_written += bytes_written;
+    }
+
+    return true;
+}
